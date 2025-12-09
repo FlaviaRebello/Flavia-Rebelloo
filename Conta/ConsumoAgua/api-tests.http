@@ -1,0 +1,167 @@
+### Arquivo de Testes - Sistema de Consumo de Água
+### Desenvolvido por: Flávia Rebello
+
+@baseUrl = http://localhost:5000
+@apiUrl = {{baseUrl}}/api/consumo
+
+### ===========================================
+### FUNCIONALIDADE 1 - Cadastrar Consumo de Água
+### Endpoint: POST /api/consumo/cadastrar
+### ===========================================
+
+### Teste 1.1 - Cadastrar pessoa com classificação "Baixo" (< 1500ml)
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "peso": 40
+}
+
+### Teste 1.2 - Cadastrar pessoa com classificação "Adequado" (1500-2500ml)
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "peso": 60
+}
+
+### Teste 1.3 - Cadastrar pessoa com classificação "Alto" (2501-3500ml)
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Pedro Oliveira",
+  "peso": 85
+}
+
+### Teste 1.4 - Cadastrar pessoa com classificação "Muito Alto" (> 3500ml)
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Ana Costa",
+  "peso": 110
+}
+
+### Teste 1.5 - Cadastrar Flávia Rebello (autora do projeto)
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Flávia Rebello",
+  "peso": 65
+}
+
+
+### ===========================================
+### FUNCIONALIDADE 2 - Listar Todos os Consumos
+### Endpoint: GET /api/consumo/listar
+### ===========================================
+
+### Teste 2.1 - Listar todos os registros
+GET {{apiUrl}}/listar
+
+
+### ===========================================
+### FUNCIONALIDADE 3 - Listar por Classificação
+### Endpoint: GET /api/consumo/listarporstatus/{classificacao}
+### ===========================================
+
+### Teste 3.1 - Filtrar por "Baixo"
+GET {{apiUrl}}/listarporstatus/Baixo
+
+### Teste 3.2 - Filtrar por "Adequado"
+GET {{apiUrl}}/listarporstatus/Adequado
+
+### Teste 3.3 - Filtrar por "Alto"
+GET {{apiUrl}}/listarporstatus/Alto
+
+### Teste 3.4 - Filtrar por "Muito Alto"
+GET {{apiUrl}}/listarporstatus/Muito Alto
+
+### Teste 3.5 - Filtrar com case insensitive (baixo em minúsculo)
+GET {{apiUrl}}/listarporstatus/baixo
+
+
+### ===========================================
+### FUNCIONALIDADE 4 - Alterar Consumo de Água
+### Endpoint: PUT /api/consumo/alterar/{id}
+### ===========================================
+
+### Teste 4.1 - Alterar peso do registro ID 1
+PUT {{apiUrl}}/alterar/1
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "peso": 70
+}
+
+### Teste 4.2 - Alterar peso do registro ID 2
+PUT {{apiUrl}}/alterar/2
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "peso": 55
+}
+
+### Teste 4.3 - Tentar alterar registro inexistente (deve retornar 404)
+PUT {{apiUrl}}/alterar/999
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "peso": 60
+}
+
+
+### ===========================================
+### TESTES ADICIONAIS - Validação de Cálculos
+### ===========================================
+
+### Teste Extra 1 - Cadastrar e verificar cálculo (40kg × 35 = 1400ml = "Baixo")
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Teste Cálculo Baixo",
+  "peso": 40
+}
+
+### Teste Extra 2 - Cadastrar e verificar cálculo (50kg × 35 = 1750ml = "Adequado")
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Teste Cálculo Adequado",
+  "peso": 50
+}
+
+### Teste Extra 3 - Cadastrar e verificar cálculo (90kg × 35 = 3150ml = "Alto")
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Teste Cálculo Alto",
+  "peso": 90
+}
+
+### Teste Extra 4 - Cadastrar e verificar cálculo (120kg × 35 = 4200ml = "Muito Alto")
+POST {{apiUrl}}/cadastrar
+Content-Type: application/json
+
+{
+  "nome": "Teste Cálculo Muito Alto",
+  "peso": 120
+}
+
+
+### ===========================================
+### VERIFICAÇÃO FINAL
+### ===========================================
+
+### Listar todos para verificar os cadastros
+GET {{apiUrl}}/listar
